@@ -1,0 +1,10 @@
+BANK OF CHARLIE
+===============
+
+Transaction History:
+
+Deposit: $1000.00 | Balance: $1000.00
+Withdrawal: $250.00 | Balance: $750.00
+Deposit: $75.50 | Balance: $825.50
+
+Account Balance: $825.50

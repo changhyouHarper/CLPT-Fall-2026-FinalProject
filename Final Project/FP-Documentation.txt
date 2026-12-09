@@ -1,0 +1,104 @@
+Bank of Charlie – Final Project
+Program Description and Functionality
+
+1. Introduction
+
+The purpose of the Bank of Charlie application is to create a simple banking system that allows users to manage a basic checking account. The application provides five menu options that allow users to view their current account balance, deposit funds, withdraw funds, review their transaction history, and exit the application.
+
+The program is organized into separate functions, with each function responsible for a specific task. This makes the application easier to understand, maintain, and modify. The `main()` function serves as the central point of the application, connecting the different functions and managing the overall program flow.
+
+2. menu() Function
+
+The `menu()` function displays the available banking options to the user and prompts them to enter a selection. The user's input is converted into an integer and stored in a variable called `choice`.
+
+Once the user makes a selection, the function returns that value to the calling function, `main()`. This allows the main program to determine which action should be performed based on the user's selection.
+
+3. view_balance() Function
+
+The `view_balance()` function allows the user to view their current account balance. It accepts the `account_balance` variable as a parameter and displays the amount formatted as currency with two decimal places.
+
+The function does not modify the account balance. Its only responsibility is to display the current balance to the user.
+
+4. deposit_funds() Function
+
+The `deposit_funds()` function allows the user to add money to their account. It accepts two parameters: `account_balance` and `transaction_history`.
+
+First, the function prompts the user to enter the amount they would like to deposit. It then checks whether the entered amount is greater than zero. If the amount is zero or negative, the deposit is considered invalid, and the existing account balance is returned without making any changes.
+
+If the deposit amount is valid, the function calculates the new account balance by adding the deposited amount to the existing balance. It also records the successful deposit in the `transaction_history` list, including both the deposit amount and the updated account balance.
+
+Finally, the function returns the updated account balance to `main()`, allowing the application to keep track of the new balance.
+
+5. withdraw_funds() Function
+
+The `withdraw_funds()` function allows the user to withdraw money from their account. Similar to the deposit function, it accepts `account_balance` and `transaction_history` as parameters.
+
+The function first prompts the user to enter the amount they wish to withdraw. It then performs two validation checks. The withdrawal amount must be greater than zero, and it cannot exceed the user's current account balance.
+
+If either condition is not met, the function displays an appropriate error message and returns the existing account balance without making any changes.
+
+If the withdrawal amount is valid, the function subtracts the requested amount from the current balance. It then records the successful withdrawal and the updated account balance in the `transaction_history` list.
+
+The function concludes by returning the updated account balance to `main()`.
+
+6. view_transactions() Function
+
+The `view_transactions()` function allows the user to review all successful deposits and withdrawals made during the current application session.
+
+It accepts the `transaction_history` list as a parameter and first displays a transaction history heading. The function then checks whether the list contains any entries.
+
+If the list contains transactions, a `for` loop iterates through each item and displays it to the user. If the list is empty, the application displays a message indicating that no transactions are available.
+
+This function provides the user with a record of their account activity without modifying the transaction history or account balance.
+
+7. save_transactions() Function
+
+The `save_transactions()` function is responsible for saving the user's transaction history and final account balance to a text file named `transaction_history.txt`.
+
+It accepts two parameters: `transaction_history` and `account_balance`.
+
+The function uses a `with open()` statement to open the text file in write mode. If the file does not already exist, Python creates it. If it already exists, its previous contents are overwritten.
+
+The function first writes the Bank of Charlie heading and a transaction history section header to the file. It then checks whether the transaction history list contains any entries.
+
+If transactions exist, a `for` loop iterates through the list and writes each transaction to the file on a separate line. If the list is empty, the function writes a message indicating that no transactions are available.
+
+Finally, the function writes the user's final account balance to the file, formatted to two decimal places.
+
+Using a `with open()` statement also ensures that the file is automatically closed after the writing process is complete.
+
+8. main() Function
+
+The `main()` function serves as the central control point of the entire banking application. It initializes the account balance to zero and creates an empty list called `transaction_history` to store successful deposits and withdrawals.
+
+The function then calls `menu()` and stores the user's selection in the `choice` variable.
+
+A `while` loop is used to keep the application running until the user selects option 5 to exit. Within the loop, a series of `if`, `elif`, and `else` statements determine which function should be called based on the user's selection.
+
+- Option 1 calls `view_balance()` to display the current account balance.
+- Option 2 calls `deposit_funds()` to process a deposit and update the account balance.
+- Option 3 calls `withdraw_funds()` to process a withdrawal and update the account balance.
+- Option 4 calls `view_transactions()` to display the user's transaction history.
+- Any other selection calls the invalid menu selection message.
+
+After each operation, the application calls `menu()` again so the user can select another option.
+
+When the user selects option 5, the condition of the `while` loop becomes false, and the loop terminates. The application then calls `save_transactions()` to write the transaction history and final account balance to the text file.
+
+Finally, a closing message is displayed to indicate that the banking session has ended.
+
+9. Program Execution
+
+The application is started using the following conditional statement:
+
+`if __name__ == "__main__":`
+
+This checks whether the Python file is being executed directly. If it is, the program calls `main()` and begins running the banking application.
+
+10. Conclusion
+
+The Bank of Charlie application demonstrates several fundamental Python programming concepts, including functions, parameters, return values, conditional statements, loops, lists, file handling, and formatted output.
+
+By separating the application into individual functions, each banking operation can be handled independently while still working together through the `main()` function. The application also maintains a transaction history during the session and saves the results to a text file when the user exits.
+
+Overall, the project demonstrates how basic programming concepts can be combined to create a functional, menu-driven banking application.
